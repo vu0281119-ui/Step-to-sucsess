@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Chọn Ô Đúng - Trò Chơi Chiến Thuật</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div id="role-selection-screen" class="screen active">
+        <h1>Chọn Vai Trò và Phòng</h1>
+        <div id="room-selection">
+            <label for="room-select">Phòng:</label>
+            <select id="room-select">
+                <option value="1">Phòng 1</option>
+                <option value="2">Phòng 2</option>
+                <option value="3">Phòng 3</option>
+            </select>
+        </div>
+        <div id="username-input">
+            <label for="username">Tên Người Dùng:</label>
+            <input type="text" id="username" value="Người chơi">
+        </div>
+        <div class="role-buttons">
+            <button onclick="selectRole('OWN')">Chủ Sở Hữu (OWN)</button>
+            <button onclick="selectRole('RED')">Người Chơi - Đỏ</button>
+            <button onclick="selectRole('GREEN')">Người Chơi - Xanh Lá</button>
+            <button onclick="selectRole('BLUE')">Người Chơi - Xanh Dương</button>
+            <button onclick="selectRole('YELLOW')">Người Chơi - Vàng</button>
+        </div>
+        <p id="room-status"></p>
+    </div>
+
+    <div id="game-screen" class="screen">
+        <div id="game-info">
+            <h2 id="current-user-info">Bạn: </h2>
+            <div id="timer">Thời gian: 05:00</div>
+            <div id="current-turn">Lượt chơi: </div>
+        </div>
+        <div id="grid-container">
+            </div>
+        <div id="game-controls">
+            <button id="restart-button" onclick="restartGame()">Khởi Động Lại</button>
+            <button id="exit-button" onclick="exitGame()">Thoát</button>
+        </div>
+
+        <div id="owner-selection-info" style="display:none;">
+            <h3>Chủ Sở Hữu: Chọn 7 ô thắng</h3>
+            <p id="selected-count">Đã chọn: 0/7</p>
+            <button id="start-game-button" disabled>Bắt Đầu Game</button>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

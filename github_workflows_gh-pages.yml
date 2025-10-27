@@ -1,0 +1,19 @@
+on:
+  push:
+    branches: [ main ]
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+      - name: Setup Node (for actions/cache speed, optional)
+        uses: actions/setup-node@v4
+        with:
+          node-version: '18'
+      - name: Deploy chon-o-dung to gh-pages
+        uses: peaceiris/actions-gh-pages@v4
+        with:
+          github_token: ${{ secrets.GITHUB_TOKEN }}
+          publish_dir: ./chon-o-dung
+          # You can set publish_branch: gh-pages (defaults to gh-pages)
